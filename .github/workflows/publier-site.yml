@@ -3,13 +3,17 @@
 #   FTP_SERVEUR      ex. xxxx.ftp.infomaniak.com
 #   FTP_UTILISATEUR  ex. xxxx_nom
 #   FTP_MOT_DE_PASSE
-#   FTP_DOSSIER      dossier du site sur le serveur, avec un / à la fin, ex. /sites/cave-cleusix.ch/
 name: Publier le site
 
 on:
   push:
     branches: [main]
   workflow_dispatch: # bouton « Run workflow » pour publier à la main
+
+env:
+  # Dossier du site chez Infomaniak (vu dans Manager > Hébergement > FTP / SSH),
+  # écrit depuis le dossier d'arrivée du compte FTP.
+  DOSSIER_SITE: sites/cavecleusix.ch/
 
 concurrency:
   group: publication
@@ -23,13 +27,41 @@ jobs:
       - name: Récupérer les fichiers du site
         uses: actions/checkout@v4
 
+      # Si le compte FTP est limité au dossier du site, Infomaniak le montre comme
+      # la racine. On regarde donc si sites/cavecleusix.ch/ existe en arrivant ;
+      # sinon on envoie directement dans le dossier d'arrivée du compte.
+      - name: Trouver le dossier du site sur le serveur
+        id: dossier
+        env:
+          FTP_SERVEUR: ${{ secrets.FTP_SERVEUR }}
+          FTP_UTILISATEUR: ${{ secrets.FTP_UTILISATEUR }}
+          FTP_MOT_DE_PASSE: ${{ secrets.FTP_MOT_DE_PASSE }}
+        run: |
+          if [ -z "$FTP_SERVEUR" ] || [ -z "$FTP_UTILISATEUR" ] || [ -z "$FTP_MOT_DE_PASSE" ]; then
+            echo "::error::Il manque un secret : FTP_SERVEUR, FTP_UTILISATEUR ou FTP_MOT_DE_PASSE."
+            exit 1
+          fi
+          echappe() { printf '%s' "$1" | sed 's/[\\"]/\\&/g'; }
+          lister() {
+            printf 'user = "%s:%s"\n' "$(echappe "$FTP_UTILISATEUR")" "$(echappe "$FTP_MOT_DE_PASSE")" \
+              | curl -sS --ssl-reqd --list-only -K - "ftp://$FTP_SERVEUR/$1"
+          }
+          if lister "$DOSSIER_SITE" > /dev/null 2>&1; then
+            dossier="$DOSSIER_SITE"
+          else
+            lister "" > /dev/null   # vérifie au passage que la connexion marche
+            dossier="./"
+          fi
+          echo "Le site sera envoyé dans : $dossier"
+          echo "chemin=$dossier" >> "$GITHUB_OUTPUT"
+
       - name: Envoyer chez Infomaniak (FTPS)
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVEUR }}
           username: ${{ secrets.FTP_UTILISATEUR }}
           password: ${{ secrets.FTP_MOT_DE_PASSE }}
-          server-dir: ${{ secrets.FTP_DOSSIER }}
+          server-dir: ${{ steps.dossier.outputs.chemin }}
           protocol: ftps
           port: 21
           # N'envoie que le site : pas l'historique git, ni ce workflow, ni le README.
