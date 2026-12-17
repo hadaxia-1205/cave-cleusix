@@ -48,7 +48,7 @@
       if (email && email.value.trim()) lines.push("Email : " + email.value.trim());
       if (sujet && sujet.value.trim()) lines.push("Sujet : " + sujet.value.trim());
       lines.push(body);
-      window.open("https://wa.me/41793518623?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener,noreferrer");
+      window.open("https://wa.me/41792991184?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener,noreferrer");
       if (status) status.textContent = "Votre message s’ouvre dans WhatsApp.";
     });
   }
