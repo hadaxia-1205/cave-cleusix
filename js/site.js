@@ -56,7 +56,7 @@
   if (!document.querySelector(".whatsapp-chat")) {
     var chat = document.createElement("a");
     chat.className = "whatsapp-chat";
-    chat.href = "https://wa.me/41793518623?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20le%20site%20Cave%20Cleusix.";
+    chat.href = "https://wa.me/41792991184?text=Bonjour%2C%20je%20vous%20%C3%A9cris%20depuis%20le%20site%20de%20vente%20en%20ligne%20de%20vin%2C%20pourrais-je%20avoir%20quelques%20renseignements%20%3F";
     chat.target = "_blank";
     chat.rel = "noopener noreferrer";
     chat.setAttribute("aria-label", "WhatsApp");
