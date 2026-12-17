@@ -1,0 +1,41 @@
+# Publie le site chez Infomaniak à chaque changement sur la branche main.
+# Les accès FTP sont lus dans les secrets du dépôt (Settings > Secrets and variables > Actions) :
+#   FTP_SERVEUR      ex. xxxx.ftp.infomaniak.com
+#   FTP_UTILISATEUR  ex. xxxx_nom
+#   FTP_MOT_DE_PASSE
+#   FTP_DOSSIER      dossier du site sur le serveur, avec un / à la fin, ex. /sites/cave-cleusix.ch/
+name: Publier le site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # bouton « Run workflow » pour publier à la main
+
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Récupérer les fichiers du site
+        uses: actions/checkout@v4
+
+      - name: Envoyer chez Infomaniak (FTPS)
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVEUR }}
+          username: ${{ secrets.FTP_UTILISATEUR }}
+          password: ${{ secrets.FTP_MOT_DE_PASSE }}
+          server-dir: ${{ secrets.FTP_DOSSIER }}
+          protocol: ftps
+          port: 21
+          # N'envoie que le site : pas l'historique git, ni ce workflow, ni le README.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
+            **/.gitkeep
