@@ -94,6 +94,8 @@
         },
       },
       cart: {
+        // Paiement dans le même onglet : une fenêtre pop-up est souvent bloquée sur téléphone.
+        popup: false,
         styles: {
           button: buttonStyle(cartBg, cartHover, false),
         },

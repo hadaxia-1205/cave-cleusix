@@ -139,11 +139,38 @@ h1, h2, h3, .logo-name, .footer-name, .price {
 }
 
 .hero-photo {
+  position: relative;
   margin: 0;
   height: clamp(380px, 68vh, 780px);
   overflow: hidden;
   background: var(--parchment);
 }
+.hero-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: clamp(1.4rem, 4vw, 3.2rem) clamp(1.2rem, 5vw, 4.5rem);
+  background: linear-gradient(to top, rgba(26, 20, 16, 0.78), rgba(26, 20, 16, 0.35) 65%, rgba(26, 20, 16, 0));
+  color: var(--cream);
+}
+.hero-kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #E3C99A;
+}
+.hero-title {
+  margin: 0 0 1.2rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.7rem, 3.6vw, 3rem);
+  line-height: 1.12;
+  max-width: 22ch;
+}
+.hero-title em { font-style: italic; }
+.hero-btn { background: var(--cream); color: var(--wine); }
+.hero-btn:hover { background: #fff; color: var(--wine); }
 .hero-photo img {
   width: 100%;
   height: 100%;
