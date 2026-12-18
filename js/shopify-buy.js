@@ -104,7 +104,7 @@
           total: "Sous-total",
           button: "Commander",
           empty: "Votre panier est vide.",
-          notice: "Les frais de port et les codes de réduction sont ajoutés lors du paiement.",
+          notice: "Livraison offerte en Suisse dès CHF 99.–. Sinon, frais de port indiqués avant le paiement.",
           closeAccessibilityLabel: "Fermer le panier",
         },
       },

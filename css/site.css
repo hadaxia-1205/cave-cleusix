@@ -720,3 +720,6 @@ body:has(.shopify-buy-frame--toggle.is-active) .site-footer {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.ship-note { margin: 0.8rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.legal h2 { margin: 2rem 0 0.6rem; font-size: 1.35rem; color: var(--dark); }
